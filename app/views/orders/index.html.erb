@@ -1,0 +1,133 @@
+
+ <% set_meta_tags title: "#{t('My Orders')}", 
+    og: {
+      title: "#{t('My Orders')}",
+    } 
+%>
+<div class="container mt-5">
+  <h2 class="text-center mb-4"><%= t('My Orders') %></h2>
+
+  <% if has_permission? %>
+  <div class="container mb-4">
+    <div class="row g-2">
+      <div class="col-6 col-sm-auto">
+        <%= link_to t('Draft'), orders_path({ q: { status_eq: ORDER_STATUS_DRAFT }}), class: 'btn btn-danger w-100' %>
+      </div>
+      <div class="col-6 col-sm-auto">
+        <%= link_to t('In Kitchen'), orders_path({ q: { status_eq: ORDER_STATUS_INKITCHEN }}), class: 'btn buttons w-100' %>
+      </div>
+      <div class="col-6 col-sm-auto">
+        <%= link_to t('Completed'), orders_path({ q: { status_eq: ORDER_STATUS_COMPLETED }}), class: 'btn btn-danger w-100' %>
+      </div>
+    </div>
+
+    <% if @query_order.present? %>
+      <div class="row g-2 mt-3">
+        <%= form_for @query_order, url: orders_path, method: :get, html: { class: 'row g-2 align-items-center' } do |f| %>
+          <div class="col-12 col-md-auto">
+            <%= f.search_field :customer_name_cont, class: 'form-control', placeholder: t('Search by customer name') %>
+          </div>
+          <div class="col-12 col-md-auto">
+            <%= f.number_field :table_num_eq, class: 'form-control', placeholder: t('Search by table number') %>
+          </div>
+           <div class="col-12 col-md-auto">
+            <%= f.label :created_at_gteq, t('From') %>
+          </div> 
+          <div class="col-12 col-md-auto">
+            <%= f.date_field :created_at_gteq, class: 'form-control' %>
+          </div>
+          <div class="col-12 col-md-auto">
+            <%= f.label :created_at_lteq, t('To') %>
+          </div> 
+            <div class="col-12 col-md-auto">
+            <%= f.date_field :created_at_lteq, class: 'form-control' %>
+          </div>
+          <div class="col-12 col-md-auto">
+            <%= f.select :user_id_eq, User.all.map { |u| [u.email, u.id] }, { include_blank: t('user') }, class: 'form-control' %>
+          </div>
+          <div class="col-12 col-md-auto">
+            <%= f.submit t('Search'), class: 'btn buttons w-100' %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+
+<% if @orders.any? %>
+  <div class="table-responsive">
+    <table class="table table-sm  table-bordered">
+      <thead class="table-light small">
+        <tr>
+          <th class="text-center"><%= t('Order ID') %></th>
+          <th class="text-center"><%= t('Order Date') %></th>
+          <th class="text-center"><%= t('Status') %></th>
+          <th class="text-center"><%= t('Total') %></th>
+          <th class=" d-md-table-cell text-center"><%= t('Added By') %></th>
+        </tr>
+      </thead>
+      <tbody class="small">
+        <% @orders.each do |order| %>
+          <tr class="table-dark">
+            <td class="return-draft-button-container text-center"><%= link_to order.id, order_path(order) %>
+             <% if order.status == ORDER_STATUS_DRAFT%>
+              <% session[:order_id] = order.id %>
+              <%= link_to t('Return Add To Cart'), active_order_order_path(session[:order_id]), method: :put, class: "btn return-draft-button mr-3" %>
+            <% end %>
+            </td>
+            <td class="order-link text-center">
+             <%= link_to get_order_date_format(order), order_path(order) %>
+            </td>
+           <td>
+               <%= form_with(model: order, url: update_order_status_order_path(order), method: :patch, local: true) do |f| %>
+                  <%= f.select :status, options_for_select(get_order_statuses, order.status), {},
+                    class: "form-control form-control-sm text-center orderstatus", onchange: "this.form.submit();" %>
+               <% end %>
+           </td>
+            <td class="text-center"><%= order.total_amount %> ₪</td>
+            <td class=" d-md-table-cell text-center"><%= order.user.email %></td>
+          </tr>
+          <tr>
+            <td colspan="7" class="p-0">
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered mb-0">
+                  <thead class="table-light small">
+                    <tr>
+                      <th><%= t('Product Name') %></th>
+                      <th><%= t('Quantity') %></th>
+                      <th><%= t('Price') %></th>
+                      <th><%= t('Total') %></th>
+                      <th><%= t('Status') %></th>
+                    </tr>
+                  </thead>
+                  <tbody class="small">
+                    <% order.order_products.each do |item| %>
+                      <tr>
+                        <td><%= get_translated_name(item.product) %></td>
+                        <td><%= item.quantity %></td>
+                        <td><%= item.price %> ₪</td>
+                        <td><%= item.quantity * item.price %> ₪</td>
+                        <td>
+                         <%= form_with(model: item, url: update_status_order_product_path(item), method: :patch, local: true) do |f| %>
+                          <%= f.select :status, options_for_select(get_order_product_statuses(item), item.status), {},
+                              class: "form-control form-control-sm text-center", onchange: "this.form.submit();" %>
+                        <% end %>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="alert alert-info text-center">
+    <%= t('You have not placed any orders yet') %>
+  </div>
+<% end %>
+</div>

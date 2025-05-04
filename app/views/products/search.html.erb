@@ -1,0 +1,22 @@
+<% if is_user_admin?%>
+<%= link_to t('Add Product'), new_product_path, class: 'btn buttons add_product_word mb-4' %>
+<%end%>
+<h2 class="text-center m-5"></h2>
+<div class="container items-type-container">
+  <div class="row">
+    <% @products.each do |product| %>
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+      <div class="card card-mobile-itemtype">
+        <%= link_to product_path(product), class: 'card-link' do %>
+        <% if product.image.attached? %>
+        <%= image_tag product.image, alt: 'product Image', class: 'card-img-top mt-2' %>
+        <% end %>
+        <% end %>
+        <div class="card-body text-center">
+          <%= link_to get_translated_name(product), product_path(product), class: 'card-title text-decoration-none' %>
+        </div>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>

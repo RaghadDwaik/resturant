@@ -1,0 +1,7 @@
+order_product_1:
+  order_id: 1
+  product_id: 1
+  quantity: 5
+  price: 25.00
+  status: "draft"
+

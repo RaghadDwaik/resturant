@@ -1,0 +1,47 @@
+
+<div class="container mt-5">
+<h1 class="mb-4 "><%= t('banners') %></h1>
+
+<div class="d-flex flex-wrap align-items-center  mb-4 ">
+  <%= link_to t('add_new'), new_banner_path, class: 'btn buttons mb-2 mr-3' %>
+
+  <%= form_for @banner_search, url: banners_path, method: :get, html: { class: 'd-flex flex-wrap w-100' } do |f| %>
+    <div class="col-12 col-sm-auto mb-2">
+      <%= f.search_field :name_cont, class: 'form-control', placeholder: t('Search by banner name') %>
+    </div>
+    <div class="col-12 col-sm-auto mb-2">
+      <%= f.select :status_eq, options_for_select(get_banner_statuses), { include_blank: t('status.select_status') }, class: 'form-control' %>
+    </div>
+    <div class="col-12 col-sm-auto mb-2">
+      <%= f.submit t('Search'), class: 'btn buttons w-100' %>
+    </div>
+  <% end %>
+</div>
+
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th><%= t('name') %></th>
+        <th><%= t('Status') %></th>
+        <th><%= t('image') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @banners.each do |banner| %>
+        <tr>
+          <td class="banner-table-name"><%= link_to banner.name, banner_path(banner) %></td>
+          <td class="banner-table-name"><%= link_to banner.status, banner_path(banner) %></td>
+          <td>
+            <% if banner.image.attached? %>
+              <%= link_to banner_path(banner), class: "item-image-container" do %>
+                <%= image_tag banner.image, class: 'card-img-top w-50', alt: t('banners.index.image_alt') %>
+              <% end %>
+            <% else %>
+              <p><%= t('banners.index.no_image') %></p>  
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

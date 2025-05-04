@@ -1,0 +1,32 @@
+<% if is_user_admin?%>
+<%= link_to t('Add Product'), new_product_path, class: 'btn buttons add_product_word mb-4' %>
+<%end%>
+<div class="container show-category">
+  <div class="row">
+    <% @products.each do |product| %>
+      <div class="col-md-4 mb-4"> 
+        <div class="card" style="width: 24rem;">
+          <%= link_to product_path(product) do%>
+             <%= image_tag product.image.variant(resize_to_limit: RESIZE_LIMIT).processed, class: 'card-img-top', alt: 'Card image cap' %>
+          <%end%>
+          <div class="card-body">
+            <div class="title-card text-center">
+              <%= link_to get_translated_name(product), product_path(product), class: 'card-title' %>
+              <% if has_permission? %>
+                <%= form_with url: add_to_cart_url, method: :post, local: true do |form| %>
+                <%= form.hidden_field :product_id, value: product.id %>
+                  <div class="d-flex gap-2 mt-4 justify-content-center">
+                      <%= form.number_field :quantity, min: 1, step: 1, placeholder: t('quantity'), class: 'form-control quantity-menu' ,required: true%>
+                      <button type="submit" class="btn add-to-cart-button">
+                          <i class="fas fa-plus"></i> <%= t('Add Cart')%>
+                      </button>
+                  </div>
+                <% end %>
+             <%end%>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

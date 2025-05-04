@@ -1,0 +1,4 @@
+product_1:
+  id: 1
+  name_en: "Product 1"
+  price: 100.0

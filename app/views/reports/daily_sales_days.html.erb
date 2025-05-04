@@ -1,0 +1,22 @@
+ <h2 class="text-center mt-4"><%= t('Daily Sales day') %></h2>
+ <%= form_for @q, url: daily_sales_days_reports_path, method: :get, html: { class: 'row g-2  m-5' } do |f| %>
+  <div class="col-12 col-md-auto">
+    <%= f.label :created_at_gteq, t('From') %>
+  </div> 
+  <div class="col-12 col-md-auto">
+    <%= f.date_field :created_at_gteq, value: @start_of_this_week.to_date, class: 'form-control' %>
+  </div>
+  <div class="col-12 col-md-auto">
+    <%= f.label :created_at_lteq, t('To') %>
+  </div> 
+    <div class="col-12 col-md-auto">
+    <%= f.date_field :created_at_lteq, value: @end_of_today.to_date,class: 'form-control' %>
+  </div>
+   <div class="col-12 col-md-auto">
+      <%= f.submit t('Search'), class: 'btn buttons w-100' %>
+   </div>
+<% end %>
+
+<div class="daily-sales-chart">
+<%= column_chart @orders_by_day, height: "500px", library: {title: {text: "Most Ordered Products", x: -20}} %>
+</div>

@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Website infos" %>
+
+<h1>Website infos</h1>
+
+<div id="website_infos">
+  <% @website_infos.each do |website_info| %>
+    <%= render website_info %>
+    <p>
+      <%= link_to "Show this website info", website_info %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New website info", new_website_info_path %>

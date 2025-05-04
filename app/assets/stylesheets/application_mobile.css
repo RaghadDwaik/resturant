@@ -1,0 +1,145 @@
+html[lang="ar"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="en"] {
+  direction: ltr;
+  text-align: left;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1;
+}
+
+.fire-fly-logo{
+  margin-right: 25px;
+}
+
+.header2-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+}
+.header2-mobile .nav-item {
+  display: flex;
+  justify-content: center;
+}
+.button-menu{
+  margin-right: 20px;
+}
+.category-card{
+  width: 90%;
+  height: 50px;
+  background-color: black;
+  color: white;
+  
+}
+.category-card-title{
+  text-decoration: none;
+  color: white;
+}
+.product-card-mobile{
+  width: 96%;
+}
+.add-to-cart-button{
+  background-color: black;
+}
+
+.buttons{
+  background-color: black;
+  color: white;
+}
+.card-menu-mobile{
+  background-color: black;
+  border-radius: 20px;
+  
+}
+.category-name-menu{
+  color: red;
+  
+}
+.website-info-image{
+  width: 80%;
+  margin-top:30px;
+}
+.website-managing{
+  justify-content: center;
+  
+}
+.information-cart{
+  width: 95%;
+  margin-right: 23px;
+}
+.cart-li{
+  list-style-type: none;
+  margin: 20px;
+}
+.image-cart-view-mobile{
+  width: 70px;
+  height: 50px;
+  
+}
+.product-cart-card{
+  width: 100%;
+  margin-right: 0px;
+  
+}
+.quantity-menu{
+  width: 60%;
+  
+
+}
+footer{
+  background-color: black;
+  color: white;
+}
+.social-icon {
+  color: white;
+}
+
+.social-icon:hover {
+  color: #ccc; 
+}
+.location-info h3 , h4{
+  color :red;
+}
+.save-draft{
+  margin-right: 30px;
+}
+.banner-table-name a{
+  text-decoration: none;
+  color: black;
+}
+.order-link a {
+  color: white;       
+  text-decoration: none; 
+}
+
+.order-link a:hover {
+  color: rgb(160, 49, 49);      
+  text-decoration: none; 
+}
+.return-draft-button{ 
+  background-color:#f3f3f3 ;
+  text-decoration: none;
+}
+.return-draft-button-container a{
+  text-decoration: none;
+  color: #f71a12;
+}
+.return-draft-button-container a:hover{
+  color: white;
+}
+@media print {
+  .print-btn , footer ,.header2-desktop ,.back-to-orders , .navbar{
+    display: none;
+  }
+}

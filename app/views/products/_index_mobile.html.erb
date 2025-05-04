@@ -1,0 +1,72 @@
+
+
+<div id="mainBannerCarousel" class="carousel slide mt-5" data-ride="carousel">
+  <div class="carousel-inner">
+    <% @banners.each_with_index do |banner, index| %>
+      <div class="carousel-item mb-4 <%= 'active' if index == 0 %>">
+        <%= image_tag banner.image, alt: banner.name, class: "d-block w-100" %>
+      </div>
+    <% end %>
+  </div>
+
+  <a class="carousel-control-prev" href="#mainBannerCarousel" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="carousel-control-next" href="#mainBannerCarousel" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
+
+
+
+<div class="container show-category">
+  <h2 class="text-center mb-4"><%= t('FireFly Category') %></h2>
+  <div class="row justify-content-space-between">
+    <% @categories.each do |category| %>
+    <div class="col-6 col-sm-4 col-md-3 mb-4">
+      <div class="card category-card d-flex justify-content-center align-items-center">
+        <div class="category-name-circle">
+          <div class="title-card category-card-title">
+            <%= link_to  get_translated_name(category), category_path(category), class: 'category-card-title' %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>
+
+<div class="container show-category">
+  <h2 class="text-center mb-4"><%= t('FireFly Products') %></h2>
+  <div class="row">
+    <% @products.each do |product| %>
+      <div class="col-12 col-sm-12 col-md-6 col-lg-4 mb-4">
+        <div class="card product-card-mobile">
+          <%= link_to product_path(product) do %>
+            <%= image_tag product.image, class: 'card-img-top', alt: 'Card image cap' %>
+          <% end %>
+          <div class="card-body">
+            <div class="title-card text-center">
+              <%= link_to get_translated_name(product), product_path(product), class: 'card-title text-decoration-none' %>
+
+              <% if has_permission? %>
+                <%= form_with url: add_to_cart_url, method: :post, local: true do |form| %>
+                  <%= form.hidden_field :product_id, value: product.id %>
+                  <div class="d-flex flex-sm-row gap-2 mt-4 ">
+                    <%= form.number_field :quantity, min: 1, step: 1, placeholder: t('quantity'), class: 'form-control w-50 quantity-menu', required: true %>
+                    <button type="submit" class="btn btn-primary w-50 add-to-cart-button">
+                      <i class="fas fa-plus"></i> <%= t('Add Cart') %>
+                    </button>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+

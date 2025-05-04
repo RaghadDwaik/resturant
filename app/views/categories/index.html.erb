@@ -1,0 +1,31 @@
+<div class="container mt-5">
+        <h1 class="text-center"><%= t('manage_categories') %></h1>
+          <div class="container mt-4 add-category-button-all-categories">
+            <%= link_to t('add_category'), new_category_path, class: 'btn buttons btn-lg mb-3' %>
+        </div>
+     
+        <table class="table table-striped mt-4 table-category">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col"><%= t('category_name') %></th>
+                    <th scope="col"><%= t('actions') %></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% index = 0 %>
+                <% @categories.each do |category| %>
+                    <% index += 1 %>
+                    <tr>
+                        <td><%= index %></td>
+                        <td><%= get_translated_name(category) %></td>
+                        <td>
+                            <%= link_to t('edit'), edit_category_path(category), class: 'btn buttons btn-sm' %>
+                        </td>
+                    </tr>
+                <% end %>
+            </tbody>
+        </table>
+    </div>
+    
+      

@@ -1,0 +1,9 @@
+order_1:
+  id: 1
+  user_id: 1 
+  customer_name: "raghad"
+  notes: "no notes"
+  table_num: 2
+  payment_status: "paid"
+  total_amount: "200"
+  status: "draft"

@@ -1,0 +1,4 @@
+# test/fixtures/categories.yml
+test_category:
+  name_en: "Test Category"
+  status: "active"

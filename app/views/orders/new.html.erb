@@ -1,0 +1,13 @@
+
+ <% set_meta_tags title: "#{t('New order')}", 
+    og: {
+      title: "#{t('New order')}",
+    } 
+%>
+
+<h1><%=t('New order')%></h1>
+<%= render "form", order: @order %>
+<br>
+<div>
+  <%= link_to "Back to orders", orders_path %>
+</div>

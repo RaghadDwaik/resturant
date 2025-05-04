@@ -1,0 +1,25 @@
+ <% set_meta_tags title: "#{t('Aboutus')}", 
+    og: {
+      title: "#{t('Aboutus')}",
+    } 
+%>
+<% @website_info.each do |info| %>
+  <% if info.website_info_type == ABOUTUS %>
+    <div class="col-md-12">
+      <% if is_user_admin? %>
+        <div class="edit-website-info m-4">
+          <%= link_to t('Edit'), edit_website_info_path(info), class: 'btn buttons mb-2' %>
+        </div>
+      <% end %>
+      <div class="card-show">
+        <div class="card-body">
+          <div class="text-center mb-4">
+            <%= image_tag info.image.variant(resize_to_limit: RESIZE_LIMIT).processed, class: 'website-info-image website-info-image-mobile'%>
+          </div>
+          <h2 class="card-title m-4 text-center"><%= get_translated_title(info) %></h2>
+          <p class="container card-text"><%= get_translated_description(info) %></p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

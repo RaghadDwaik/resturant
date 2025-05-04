@@ -1,0 +1,67 @@
+
+ <% set_meta_tags title: "#{t('Order Details')}", 
+    og: {
+      title: "#{t('Order Details')}",
+    } 
+%>
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4"><%= t('Order Details') %></h2>
+  <div class="card mb-4">
+    <div class="card-header">
+      <strong><%= t('Customer Information') %></strong>
+    </div>
+    <div class="card-body">
+      <p><strong><%= t('Customer Name') %>:</strong> <%= @order.customer_name %></p>
+      <p><strong><%= t('Order Date') %>:</strong> <%= @order.created_at.strftime("%B %d, %Y %l:%M %p") %></p>
+      <p><strong><%= t('Table Number') %>:</strong> <%= @order.table_num %></p>
+      <p><strong><%= t('Notes') %>:</strong> <%= @order.notes.presence || t('No notes') %></p>
+      <p><strong><%= t('Status') %>:</strong> <%= t("order.#{@order.status}") %></p>
+      <p><strong><%= t('Payment Status') %>:</strong> <%= t("order.#{@order.payment_status}") %></p>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">
+      <strong><%= t('Ordered Products') %></strong>
+    </div>
+    <div class="card-body">
+      <% if @order.order_products.any? %>
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th><%= t('Product Name') %></th>
+              <th><%= t('Quantity') %></th>
+              <th><%= t('Price') %></th>
+              <th><%= t('Total') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @order.order_products.each do |item| %>
+              <tr>
+                <td><%= get_translated_name(item.product) %></td>
+                <td><%= item.quantity %></td>
+                <td><%= item.price %> ₪</td>
+                <td><%= item.quantity * item.price %> ₪</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% else %>
+        <p><%= t('No products in this order.') %></p>
+      <% end %>
+
+      <h4 class="text-center mt-4">
+        <%= t('Total') %>: <%= @order.total_amount %> ₪
+      </h4>
+    </div>
+  </div>
+
+  <div class="text-center mb-4 d-flex gap-3">
+    <% if @order.status == ORDER_STATUS_DRAFT%>
+      <% session[:order_id] = @order.id %>
+      <%= link_to t('Return Add To Cart'), active_order_order_path(session[:order_id]), method: :put, class: "btn buttons" %>
+    <% end %>
+      <%= link_to t('Back to Orders'), orders_path, class: "btn btn-secondary back-to-orders" %>
+  </div>
+</div>

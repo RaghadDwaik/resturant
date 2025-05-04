@@ -1,0 +1,65 @@
+<div class="container d-flex justify-content-center mt-5">
+  <div class="col-md-10 col-lg-10">
+   <%= form_with(model: product, local: true, html: { multipart: true }) do |form| %>
+      <% if product.errors.any? %>
+        <div class="alert alert-danger">
+          <h4><%= pluralize(product.errors.count, "error") %></h4>
+          <ul>
+            <% product.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= form.label :name_en, t('Name (English)'), class: 'form-label' %>
+        <%= form.text_field :name_en, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :name_ar, t('Name (Arabic)'), class: 'form-label' %>
+        <%= form.text_field :name_ar, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :price, t('Price'), class: 'form-label' %>
+        <%= form.text_field :price, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :ingredients_en, t('Ingredients (English)'), class: 'form-label' %>
+        <%= form.text_area :ingredients_en, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :ingredients_ar, t('Ingredients (Arabic)'), class: 'form-label' %>
+        <%= form.text_area :ingredients_ar, class: 'form-control' %>
+      </div>
+
+      <div class="form-group mt-2">
+        <%= form.label :image, t('Image'), class: 'form-label' %>
+        <%= form.file_field :image, class: 'form-control-file' %>
+      </div>
+
+      <div class="form-group mt-2">
+        <%= form.label :estimated_time, t('Estimated Time (in minutes)'), class: 'form-label' %>
+        <%= form.number_field :estimated_time, min: 0, step: 1, placeholder: t('Enter time in minutes'), class: 'form-control' %>
+      </div>
+
+      <div class="form-group mt-2">
+        <%= form.label :addition_images , t('Additional Images'), class: 'form-label' %>
+        <%= form.file_field :addition_images, multiple: true, class: 'form-control-file' %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :category_id, t('Category'), class: 'form-label' %>
+        <%= form.select :category_id,options_for_select(Category.all.map { |c| [get_translated_name(c), c.id] },selected: form.object.category_id),{ prompt: t('Select a Category') },{ class: 'form-control' } %>
+      </div>
+
+      <div class="form-group text-center mt-4">
+        <%= form.submit t('Save Product'), class: 'btn buttons' %>
+      </div>
+    <% end %>
+  </div>
+</div>

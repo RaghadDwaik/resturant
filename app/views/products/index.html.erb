@@ -1,0 +1,10 @@
+<% set_meta_tags title: "#{t('Home')}", 
+    og: {
+      title: "#{t('home')}",
+    } 
+%>
+<% if mobile_device? %>
+  <%= render 'index_mobile' %>   
+<% else %>
+  <%= render 'index_desktop' %> 
+<% end %>

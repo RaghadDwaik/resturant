@@ -1,0 +1,56 @@
+<% if is_user_admin? %>
+  <%= link_to t('Add Product'), new_product_path, class: 'btn buttons add_product_word m-4' %>
+<% end %>
+
+<h2 class="text-center mb-5"><%= t('Product Management') %></h2>
+
+<div class="container mb-4">
+  <% if @q.present? %>
+    <div class="row g-2 align-items-center">
+      <%= form_for @q, url: products_products_path, method: :get, html: { class: 'row g-2' } do |f| %>
+        <div class="col-12 col-md-auto">
+          <%= f.search_field :name_en_or_name_ar_cont, class: 'form-control', placeholder: t('Search by product name') %>
+        </div>
+        <div class="col-12 col-md-auto">
+          <%= f.select :status_eq, options_for_select(get_product_statuses), { include_blank: t('status.select_status') }, class: 'form-control' %>
+        </div>
+        <div class="col-12 col-md-auto">
+          <%= f.select :category_id_eq, get_category, { include_blank: t('Select a Category') }, class: 'form-control' %>
+        </div>
+        <div class="col-12 col-md-auto">
+          <%= f.submit t('Search'), class: 'btn buttons w-100' %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="row mt-3 g-2">
+    <% @categories.each do |category| %>
+      <div class="col-6 col-sm-4 col-md-auto">
+        <%= link_to get_translated_name(category), products_products_path(category_id: category.id), class: 'btn buttons w-100' %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+
+
+<h2 class="text-center m-5"></h2>
+<div class="container items-type-container">
+  <div class="row">
+    <% @products.each do |product| %>
+    <div class="col-12 col-md-6 col-lg-4 mb-4">
+      <div class="card card-mobile-itemtype">
+        <%= link_to product_path(product), class: 'card-link' do %>
+        <% if product.image.attached? %>
+        <%= image_tag product.image, alt: 'product Image', class: 'card-img-top mt-2' %>
+        <% end %>
+        <% end %>
+        <div class="card-body text-center">
+          <%= link_to get_translated_name(product), product_path(product), class: 'card-title text-decoration-none' %>
+        </div>
+      </div>
+    </div>
+    <% end %>
+  </div>
+</div>

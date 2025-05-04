@@ -1,0 +1,44 @@
+
+<% set_meta_tags title: get_translated_name(@product), 
+    og: {
+      title: get_translated_name(@product),
+    } 
+%>
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-2 d-flex flex-column justify-content-start ">
+     <%if is_user_admin?%>
+      <div class="div-between-card-buttons d-flex gap-2">      
+        <% if is_product_published(@product) %>
+        <%= button_to t('unpublished'), unpublished_product_path(@product, status: PRODUCT_STATUS_UNPUBLISHED), method: :patch, class: 'btn buttons mb-2' %>
+        <% elsif is_product_unpublished(@product) %>
+        <%= button_to t('published'), published_product_path(@product, status: PRODUCT_STATUS_PUBLISHED), method: :patch, class: 'btn buttons mb-2' %>
+        <% end %>
+        <%= link_to t('Edit'), edit_product_path(@product), class: 'btn  mb-2 buttons' %>
+      </div>
+     <%end%>
+    </div>
+ <div class="col-md-8">
+      <div class="card-show">
+        <div class="card-body">
+          <div class="text-center mb-4">
+            <%= image_tag @product.image, class: 'card-img-top show-image', alt: get_translated_name(@product) %>
+          </div>
+          <h2 class="card-title text-center m-4"><%= get_translated_name(@product) %></h2>
+           <p class="card-text text-center"><%= @product.price %>₪</p>
+          <p class="card-text text-center"><%= get_translated_ingredients(@product) %></p>
+
+          <% if @product.addition_images.present? %>
+            <div class="d-flex flex-row flex-wrap justify-content-center gap-3 mb-4">
+              <% @product.addition_images.each do |image| %>
+                <%= image_tag image, class: 'img-thumbnail', style: 'width: 100px; height: auto;' %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

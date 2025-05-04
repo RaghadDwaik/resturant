@@ -1,0 +1,27 @@
+<% set_meta_tags(title: @banner.name,og: {title: @banner.name , image: @banner.image},description: @meta_description ) %>
+
+<div class="d-flex justify-content-flex-end mb-4 gap-2 m-5">
+  <div class="mr-2">
+    <%= link_to t('Edit'), edit_banner_path(@banner), class: 'btn buttons' %>
+  </div>
+    <div>
+     <% if is_banner_unpublished(@banner) %>
+      <%= button_to t('published'), publish_banner_path(@banner), method: :patch, class: 'btn buttons ' %>
+     <% else %>
+      <%= button_to t('unpublished'), unpublish_banner_path(@banner), method: :patch, class: 'btn buttons' %>
+     <% end %>
+    </div>
+</div>
+
+<h3 class="d-inline-block banner-name-show  m-3">  <%= @banner.name %></h3>
+<div class="d-flex justify-content-center align-items-center">
+  <% if @banner.image.attached? %>
+    <div class="text-center">
+      <%= image_tag url_for(@banner.image), class: 'img-fluid image-banner-show' %>
+    </div>
+<div>
+    </div>
+  <% end %>
+</div>
+
+

@@ -1,0 +1,10 @@
+ <% set_meta_tags title: "#{t('Shopping Cart')}",
+    og: {
+      title: "#{t('Shopping Cart')}",
+    } 
+%>
+<% if mobile_device? %>
+  <%= render 'cart_mobile' %>   
+<% else %>
+  <%= render 'cart_desktop' %> 
+<% end %>

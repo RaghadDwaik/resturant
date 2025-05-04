@@ -1,0 +1,91 @@
+<div class="container mt-4">
+  <h2 class="text-center"><%= t('Shopping Cart') %></h2>
+
+  <div class="row d-flex justify-content-between">
+    <div class="col-md-4">
+      <div class="card">
+        <h3 class="text-center m-2"><%= t('Fill this information') %></h3>
+        <ul class="list-group list-group-flush cart-li">
+         <%= form_with(model: @order, url: confirm_order_order_path(@order), method: :patch, local: true) do |form| %>
+          <li>
+            <div class="form-group">
+              <%= form.text_field :customer_name, class: 'form-control', placeholder: t('Enter Customer Name') ,required:true%>
+            </div>
+          </li>
+          <li>
+            <div class="form-group">
+              <%= form.text_field :table_num, class: 'form-control', placeholder: t('Enter Table Number') ,required:true%>
+            </div>
+          </li>
+          <li>
+            <div class="form-group">
+              <%= form.text_area :notes, class: 'form-control', placeholder: t('Notes') %>
+            </div>
+          </li>
+          <li>
+            <div class="form-group form-check d-flex gap-1 ">
+              <%= form.label :status, t("Save as Draft"), class: 'form-check-label save-draft' %>
+              <%= form.check_box :status, { class: 'form-check-input' }, ORDER_STATUS_DRAFT %>
+            </div>
+          </li>
+          <li>
+            <%= form.submit t('Submit'), class: 'btn submit-button' %>
+          </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card product-cart-card mb-4">
+        <table class="table">
+          <thead>
+            <tr>
+              <th><%= t('Product image') %></th>
+              <th><%= t('Product name') %></th>
+              <th><%= t('Price') %></th>
+              <th><%= t('Quantity') %></th>
+              <th><%= t('Total') %></th>
+              <th><%= t('Actions') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @order_products.each do |order_product| %>
+            <tr>
+              <td>
+                <% if order_product.product.image.attached? %>
+                  <%= link_to product_path(order_product.product) do %>
+                    <%= image_tag url_for(order_product.product.image.variant(resize_to_limit: RESIZE_LIMIT).processed), class: 'image-cart-view', alt: 'Product image' %>
+                  <% end %>
+                <% else %>
+                  no image
+                <% end %>
+              </td>
+              <td>
+                <%= get_translated_name(order_product.product) %>
+              </td>
+              <td>
+                <%= order_product.price %> ₪
+              </td>
+              <td>
+                <%= form_with url: update_quantity_order_product_path(order_product), method: :patch, local: true do |form| %>
+                 <%= form.number_field :quantity, value: order_product.quantity, min: 1, step: 1, class: 'quantity-menu', onchange: "this.form.submit();" %>
+                <% end %>
+              </td>
+              <td>
+              <%= order_product.quantity * order_product.price %> ₪
+              </td>
+              <td>
+                <%= button_to t('Delete'), order_product_path(order_product), method: :delete, data: { confirm: t('Are you sure?') }, class: 'btn btn-danger btn-sm' %>
+              </td>
+            </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <div class="text-center ">
+          <h4><%= t('Total') %> = <%= @order.total_amount %> ₪</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,277 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ *= require_tree .
+ *= require_self
+ */
+/* layout disktop */
+html[lang="ar"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[lang="en"] {
+  direction: ltr;
+  text-align: left;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1;
+}
+.header2-desktop{
+  margin: auto;
+  display: block;
+  display: flex;
+  gap: 20px;
+}
+footer{
+  background-color: #01060c;
+  display: flex;
+  justify-content: space-between;
+  padding: 40px;
+}
+.social-meadia-footer{
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  color: #f71a12;
+  gap: 20px;
+}
+.location-footer{
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  justify-content: center;
+  color: #f71a12;
+}
+
+.location-footer p {
+  color: white;  
+}
+
+.social-links{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  list-style-type: none;
+  width: 100px;
+
+}
+.social-links i {
+  color: white;  
+  font-size: 24px;  
+}
+.image-footer{
+  background-color: white;
+  margin-top: 30px;
+  height: 100px;
+}
+.user-login-logout{
+  color: #01060c;
+}
+.user-login-logout-container .nav-item{
+  margin-top: 30px;
+}
+/* product index*/
+.show-category{
+  margin-top: 80px;
+}
+.our-category-word{
+  text-align: center;
+  font-weight: bold;
+}
+.category-card{
+  width: 18rem;
+  height: 10rem;
+  border-radius: 50%;
+  background-color: black;
+  color: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+.card-title{
+  text-decoration: none;
+}
+.category-card-title a:hover{
+   color: #f71a12;
+}
+
+.banner-image{
+  width: 70%;
+  
+  display: block;
+  margin: auto;
+}
+
+.add-to-cart-button{
+  height: 40px;
+}
+/* category show*/
+.add_product_word{
+  margin: 40px;
+}
+
+/* menu*/
+.card-category-menu{
+  background-color: #01060c;
+}
+
+.category-name-menu{
+  color: #f71a12;
+}
+.quantity-menu{
+  width: 120px;
+  border-radius: 10px;
+  text-align: center;
+}
+.add-to-cart-button{
+  background-color: black;
+  color: white;
+}
+/* product show*/
+.edit-show-product{
+   background-color: #01060c;
+   color: white;
+}
+
+/* cart */ 
+.product-cart-card{
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cart-li li{
+  list-style-type: none;
+  margin: 20px;
+}
+.image-cart-view{
+  width: 200px;
+}
+.submit-button{
+  background-color: black;
+  color: white;
+  margin: auto;
+  display: block;
+  width: 150px;
+  height: 40px;
+  
+}
+.save-draft{
+  margin-right: 30px;
+}
+ /* website info */
+.website-info-image{
+  width: 60%;
+  height: 50%;
+}
+
+.edit-website-info{
+  margin: 40px;
+}
+
+/* order index */
+.order-link a {
+  color: white;       
+  text-decoration: none; 
+}
+
+.order-link a:hover {
+  color: rgb(160, 49, 49);      
+  text-decoration: none; 
+}
+.orderstatus{
+  background-color: #f3f3f3;
+  color: rgb(17, 17, 17);
+}
+
+/* category index */
+
+.category-table{
+  width: 80%;
+ display: block;
+ margin: auto;
+  
+}
+
+.back-category{
+  margin-top: 50px;
+  margin-left: 100px;
+  background-color: #01060c;
+  color: white;
+}
+.category-button{
+  background-color: #01060c;
+  color : white
+}
+
+/* managing */
+
+.website-managing{
+  margin-left: 80px;
+}
+
+.products-type{
+  margin-left: 80px;
+}
+
+.carousel-inner img {
+  max-height: 450px;
+  object-fit: cover;
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: black;
+  border-radius: 50%;
+  background-size: 100% 100%;
+}
+
+.product-search{
+  display: flex;
+  justify-content: center;
+  gap: 300px;
+}
+.banner-search{
+ gap: 300px;
+}
+.banner-table-name a{
+  text-decoration: none;
+  color: #01060c;
+}
+.order-search-button {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.return-draft-button{ 
+  background-color:#f3f3f3 ;
+  text-decoration: none;
+}
+.return-draft-button-container a{
+  text-decoration: none;
+  color: #f71a12;
+}
+.daily-sales-chart{
+  width: 80%;
+  display: block;
+  margin: auto;
+  margin-bottom: 100px;
+  margin-top: 50px;
+  
+}
+.report-card{
+  max-width: 1200px;
+}

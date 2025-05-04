@@ -1,0 +1,169 @@
+
+<div class="content layout-mobile">
+  <nav class="navbar navbar-expand-ms navbar-light bg-light">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center">
+        <%= link_to products_path do %>
+          <img src="/firefly-logo.png" alt="Logo" class="fire-fly-logo" width="120" height="95" />
+        <% end %>
+      </div>
+
+      <button class="navbar-toggler button-menu" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon "></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item active">
+            <%= link_to t('Home'), products_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to t('Menu'), menu_products_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to t('Aboutus'), about_us_website_infos_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to t('contactus'), contact_us_website_infos_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+          <%if has_permission? %>
+            <% if current_order.present? %>
+              <%= link_to cart_order_path(current_order), class: 'nav-link' do %>
+                <i class="fa fa-shopping-cart"></i>
+              <% end %>
+            <% else %>
+              <%= link_to empty_cart_orders_path, class: 'nav-link' do %>
+                <i class="fa fa-shopping-cart"></i>
+              <% end %>
+            <% end %>
+          <%end%>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-globe"></i>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="langDropdown">
+              <li>
+                <%= link_to url_for(locale: ENGLISH_LANGUAGE, only_path: true), class: "dropdown-item" do %>english<% end %>
+              </li>
+              <li>
+                <%= link_to url_for(locale: ARABIC_LANGUAGE, only_path: true), class: "dropdown-item" do %>عربي<% end %>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-user"></i>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="userDropdown">
+              <% if user_signed_in? %>
+                <li><%= link_to t('Logout'), destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
+              <% else %>
+                <li><%= link_to t('Login'), new_user_session_path, class: "dropdown-item" %></li>
+                <li><%= link_to t('Sign Up'), new_user_registration_path, class: "dropdown-item" %></li>
+              <% end %>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="navbar navbar-expand-lg bg-light border-top py-2">
+    <div class="container-fluid">
+      <div class="d-flex flex-row flex-lg-row align-items-center justify-content-lg-between w-100 gap-3 header2-mobile">
+
+        <div class="d-flex flex-row justify-content-center justify-content-lg-start align-items-center gap-3 w-100 w-lg-auto">
+          <% if is_permission_team? %>
+            <div class="nav-item">
+              <%= link_to t('My Order'), orders_path, method: :get, 
+                  class: "nav-link px-3 py-2 rounded #{'active fw-bold' if current_page?(orders_path)}" %>
+            </div>
+          <% end %>
+
+          <% if is_user_admin? %>
+            <div class="nav-item">
+              <%= link_to t('Managing'), managing_products_path, 
+                  class: "nav-link px-3 py-2 rounded #{'active fw-bold' if current_page?(managing_products_path)}" %>
+            </div>
+          <% end %>
+        </div>
+
+        <% if is_user_admin?  %>
+          <div class="nav-item flex-grow-1 mt-2 mt-lg-0">
+            <%= form_tag(search_products_path, method: :get, class: 'row g-2 align-items-center justify-content-lg-end') do %>
+              <div class="col-auto">
+                <%= text_field_tag "q[name_en_or_name_ar_cont]", nil, class: 'form-control form-control-sm', placeholder: t('Search by product name') %>
+              </div>
+              <div class="col-auto">
+                <%= select_tag "q[status_eq]", options_for_select(get_product_statuses), { include_blank: t('status.select_status'), class: "form-control form-control-sm" } %>
+              </div>
+              <div class="col-auto">
+                <%= submit_tag t('Search'), name: nil, class: 'btn buttons color-white btn-sm w-100' %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </nav>
+
+  <% if flash[:notice] %>
+      <div class="alert alert-info"><%= flash[:notice] %></div>
+  <% end %>
+
+  <%= yield %>
+</div>
+
+ <footer class="footer  py-4">
+    <div class="container">
+      <div class="row text-center text-md-start align-items-center">
+
+        <div class="col-12 col-md-4 mb-4 mb-md-0 location-info">
+          <h3><%= t('Social Media') %></h3>
+          <ul class="list-inline ">
+            <li class="list-inline-item mx-2">
+              <%= link_to 'https://wa.me/00972598308848', target: '_blank' do %>
+                <i class="fab fa-whatsapp fa-2x social-icon"></i>
+              <% end %>
+            </li>
+            <li class="list-inline-item mx-2">
+              <%= link_to 'https://www.instagram.com/', target: '_blank' do %>
+                <i class="fab fa-instagram fa-2x social-icon"></i>
+              <% end %>
+            </li>
+            <li class="list-inline-item mx-2">
+              <%= link_to 'https://www.facebook.com/', target: '_blank' do %>
+                <i class="fab fa-facebook fa-2x social-icon"></i>
+              <% end %>
+            </li>
+            <li class="list-inline-item mx-2">
+              <%= link_to 'https://www.linkedin.com/', target: '_blank' do %>
+                <i class="fab fa-linkedin fa-2x social-icon"></i>
+              <% end %>
+            </li>
+          </ul>
+        </div>
+
+    
+        <div class="col-12 col-md-4 mb-4 mb-md-0 d-flex justify-content-center">
+          <%= link_to products_path do %>
+            <img src="/firefly-logo.png" alt="Logo" class="logo" width="120" height="90" />
+          <% end %>
+        </div>
+
+      
+        <div class="col-12 col-md-4 location-info">
+          <h3><%= t('Location') %></h3>
+          <p><%= t('Palestine / Ramallah / Rukab Street') %></p>
+          <h4><%= t('Working Hours') %></h4>
+          <p><%= t('working_hours') %></p>
+        </div>
+
+      </div>
+    </div>
+</footer>

@@ -1,0 +1,92 @@
+ <% set_meta_tags title: "#{t('Firefly Menu')}", 
+    og: {
+      title: "#{t('Firefly Menu')}",
+    } 
+%>
+<div class="container mt-4">
+  <div class="text-center">
+    <h1 class="mb-5"><%= t('Firefly Menu') %></h1>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="row">
+        <% @categories.each do |category| %>
+          <div class="col-md-3 col-sm-6 mb-4">
+            <div class="card card-menu-mobile">
+              <div class="card-body text-center ">
+                <%= link_to get_translated_name(category), menu_products_path(category_id: category.id), class: 'text-decoration-none category-name-menu ' %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      <% if params[:category_id].present? %>
+        <% selected_category = @categories.find { |category| category.id == params[:category_id].to_i } %>
+        <% if selected_category %>
+          <h3><%= get_translated_name(selected_category) %></h3>
+          <div class="row">
+            <% @products.where(category_id: selected_category.id).each do |product| %>
+              <div class="col-md-4 mb-4">
+                <div class="card">
+                  <%= link_to product_path(product) do %>
+                    <%= image_tag product.image.variant(resize_to_limit: RESIZE_LIMIT).processed, class: 'card-img-top', alt: 'Product Image' %>
+                  <% end %>         
+                  <div class="card-body">
+                    <h5 class="card-title text-center"><%= get_translated_name(product) %></h5>
+                    <p class="card-text text-center"><%= product.price %>₪</p>
+
+                    <% if has_permission? %>
+                      <%= form_with url: add_to_cart_url, method: :post, local: true do |form| %>
+                        <%= form.hidden_field :product_id, value: product.id %>
+                        <div class="d-flex gap-2">
+                          <%= form.number_field :quantity, min: 1, step: 1, placeholder: t('quantity'), class: 'form-control  w-50', required: true %>
+                          <button type="submit" class="btn add-to-cart-button buttons w-50">
+                            <i class="fas fa-plus"></i><%= t('Add Cart') %>
+                          </button>
+                        </div>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      <% else %>
+        <% @categories.each do |category| %>
+          <h3><%= get_translated_name(category) %></h3>
+          <div class="row">
+            <% @products.where(category_id: category.id).each do |product| %>
+              <div class="col-md-4 mb-4">
+                <div class="card">
+                  <%= link_to product_path(product) do %>
+                    <%= image_tag product.image.variant(resize_to_limit: RESIZE_LIMIT).processed, class: 'card-img-top', alt: 'Product Image' %>
+                  <% end %> 
+                  <div class="card-body">
+                    <h5 class="card-title text-center"><%= get_translated_name(product) %></h5>
+                    <p class="card-text text-center"><%= product.price %> ₪</p>
+                    <% if has_permission? %>
+                      <%= form_with url: add_to_cart_url, method: :post, local: true do |form| %>
+                        <%= form.hidden_field :product_id, value: product.id %>
+                        <div class="d-flex gap-2">
+                          <%= form.number_field :quantity, min: 1, step: 1, placeholder: t('quantity'), class: 'form-control  w-50', required: true %>
+                          <button type="submit" class="btn add-to-cart-button buttons w-50">
+                            <i class="fas fa-plus"></i> <%= t('Add Cart') %>
+                          </button>
+                        </div>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<% require 'bcrypt' %>
+
+user_1:
+  id: 1
+  email: "raghad.dwaik22@gmail.com"
+  encrypted_password: <%= BCrypt::Password.create('123456') %>
+  authority: "admin"

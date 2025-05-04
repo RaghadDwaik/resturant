@@ -1,0 +1,65 @@
+ <% set_meta_tags title: "#{t('managing_page')}", 
+    og: {
+      title: "#{t('managing_page')}",
+    } 
+%>
+ <div class="container mt-5">
+    <h1 class="text-center"><%= t('managing_page') %></h1>
+    <div class="row mt-4 d-flex justify-content-center">
+      <% if is_user_admin? %>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body text-center">
+            <h5 class="card-title"><%= t('manage_categories') %></h5>
+            <p> <%= t('add , and edit category')%></p>
+            <%= link_to t('go_to_categories_management'), categories_path, class: 'btn buttons' %>
+          </div>
+        </div>
+      </div>
+      <% end %>
+
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body text-center">
+            <h5 class="card-title mb-5"><%= t('manage_products') %></h5>
+            <div class="d-flex gap-4 website-managing mr-5">
+              <%= link_to t('status.published'), search_products_path(q: { status_eq: PRODUCT_STATUS_PUBLISHED }), class: 'btn buttons d-block' %>
+              <%= link_to t('status.unpublished'), search_products_path(q: { status_eq: PRODUCT_STATUS_UNPUBLISHED }), class: 'btn buttons d-block' %>              
+            </div>
+            <div class="mt-3 ml-4">
+              <%= link_to t('go_to_product_managment'), products_products_path, class: 'btn buttons' %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body text-center">
+            <h5 class="card-title mb-5"><%= t('manage_website_info') %></h5>
+            <div class="d-flex gap-3 website-managing">
+            <%= link_to t('banners'), banners_path, class: 'btn buttons d-block' %>
+             <%= link_to t('about_us'), about_us_website_infos_path, class: 'btn buttons d-block' %>
+            <%= link_to t('contact_us'), contact_us_website_infos_path, class: 'btn buttons d-block' %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-8 mb-4"> 
+        <div class="card report-card">
+          <div class="card-body text-center">
+            <h5 class="card-title mb-5"><%= t('manage_reports') %></h5>
+            <div class="d-flex gap-4 website-managing mr-5">
+              <%= link_to t('Ordered Products'), most_ordered_reports_path, class: 'btn buttons d-block' %>
+              <%= link_to t('Cancelled Products'), cancelled_ordered_reports_path, class: 'btn buttons d-block' %> 
+              <%= link_to t('Daily Sales'), daily_sales_hour_reports_path, class: 'btn buttons d-block' %>
+              <%= link_to t('Daily Sales day'), daily_sales_days_reports_path, class: 'btn buttons d-block' %>              
+              <%= link_to t('Employees Performance'), employee_performance_reports_path, class: 'btn buttons d-block' %> 
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>

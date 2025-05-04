@@ -1,0 +1,33 @@
+<%= form_with(model: banner, html: { class: 'd-flex justify-content-center' }) do |form| %>
+  <div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">       
+      <% if banner.errors.any? %>
+        <div style="color: red">
+          <h2><%= pluralize(banner.errors.count, "error") %> prohibited this banner from being saved:</h2>
+          <ul>
+            <% banner.errors.each do |error| %>
+              <li><%= error.full_message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <h3 class="text-center mb-4"><%=t('Create/Edit Banner')%></h3>
+        <div class="form-group form-banner">
+          <%= form.label :name, t('name') %>
+          <%= form.text_field :name, class: 'form-control form-control-lg' %>  
+        </div>
+
+      <%= form.hidden_field :user_id, value: current_user.id %>
+
+      <div class="form-group form-banner">
+        <%= form.label :image, t('image') %>
+        <%= form.file_field :image, class: 'form-control form-control-lg' %> 
+      </div>
+
+      <div class="text-center mt-4">
+        <%= form.submit t('save'), class: 'btn buttons btn-lg' %>  
+      </div>
+    </div>
+  </div>
+<% end %>
